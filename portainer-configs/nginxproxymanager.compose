@@ -1,0 +1,22 @@
+version: '3'
+services:
+  nginx-proxy-manager:
+    container_name: nginx-proxy-manager
+    image: 'jc21/nginx-proxy-manager:2.12.3'
+    ports:
+      - '443:443'
+      - '80:80'
+      - '81:81'
+    volumes:
+      - /home/moe/container_data/nginx-pm/data:/data
+      - /home/moe/container_data/nginx-pm/letsencrypt:/etc/letsencrypt
+    restart: unless-stopped
+    networks:
+      - proxy
+      - romm_internal
+
+networks:
+  proxy:
+    external: true
+  romm_internal:
+    external: true

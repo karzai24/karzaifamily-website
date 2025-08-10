@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  kavita:
+    image: jvmilazz0/kavita:canary-0.8.7.8
+    container_name: kavita
+    ports:
+      - "5000:5000"
+    volumes:
+      - /volume1/docker/kavita/config:/kavita/config
+      - /volume1/docker/kavita/books:/kavita/data
+    restart: unless-stopped
+    networks:
+      - kavita_internal
+      - proxy
+
+networks:
+  kavita_internal:
+    external: true
+  proxy:
+    external: true

@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  romm-db:
+    image: mariadb:11.3.2
+    container_name: romm-db
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=<OBFUSCATION>
+      - MARIADB_DATABASE=romm
+      - MARIADB_USER=rommuser
+      - MARIADB_PASSWORD=<OBFUSCATION>
+    volumes:
+      - romm-db:/var/lib/mysql
+    ports:
+      - "6001:3306"
+    networks:
+      - romm_internal
+
+  romm:
+    image: rommapp/romm:latest
+    container_name: romm
+    restart: unless-stopped
+    environment:
+      - DB_HOST=romm-db
+      - DB_PORT=3306
+      - DB_NAME=romm
+      - DB_USER=rommuser
+      - DB_PASSWD=<OBFUSCATION>
+      - ROMM_AUTH_SECRET_KEY=<OBFUSCATION>
+      - IGDB_CLIENT_ID=<OBFUSCATION>
+      - IGDB_CLIENT_SECRET=<OBFUSCATION>
+    volumes:
+      - /volume1/docker/romm/config:/romm/config
+      - /volume1/docker/romm/roms:/romm/library
+    ports:
+      - "6000:8080"
+    depends_on:
+      - romm-db
+    networks:
+      - romm_internal
+
+volumes:
+  romm-db:
+
+networks:
+  romm_internal:
+    external: true
